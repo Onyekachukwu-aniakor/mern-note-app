@@ -27,7 +27,7 @@ const Home = () => {
 
   const fetchNotes= async () => {
       try {
-        const {data}= await axios.get('https://mern-note-app-api-kwo6.onrender.com/api/note',
+        const {data}= await axios.get(`${import.meta.env.VITE_API_URL}/api/note`,
            {
             headers :{Authorization:`Bearer ${localStorage.getItem('token')}`
             }
@@ -50,7 +50,7 @@ const Home = () => {
 
   const addNote = async (title,description) => {
     try {
-           const response = await axios.post('https://mern-note-app-api-kwo6.onrender.com/api/note/add', {title,description}, {
+           const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/note/add`, {title,description}, {
             headers :{Authorization:`Bearer ${localStorage.getItem('token')}`
             }
           }
@@ -71,7 +71,7 @@ const Home = () => {
 
   const deleteNote = async (id) => {
     try {
-           const response = await axios.delete(`https://mern-note-app-api-kwo6.onrender.com/api/note/${id}`, {
+           const response = await axios.delete(`${import.meta.env.VITE_API_URL}/api/note/${id}`, {
             headers :{Authorization:`Bearer ${localStorage.getItem('token')}`
             }
           }
@@ -91,7 +91,7 @@ const Home = () => {
 
   const editNote = async (id,title,description) => {
     try {
-           const response = await axios.put(`https://mern-note-app-api-kwo6.onrender.com/api/note/${id}`, {title,description}, {
+           const response = await axios.put(`${import.meta.env.VITE_API_URL}/api/note/${id}`, {title,description}, {
             headers :{Authorization:`Bearer ${localStorage.getItem('token')}`
             }
           }
@@ -110,7 +110,7 @@ const Home = () => {
     
   }
   return (
-    <div className='bg-gray-100  min-h-screen  bg-gradient-to-br
+    <div className='bg-gray-100  min-h-screen bg-gradient-to-br
     from-cyan-500 via-blue-500 to-sky-500 object-cover '>
       <Navbar  setQuery={setQuery}/>
 
@@ -123,7 +123,7 @@ const Home = () => {
        )) : <p>No notes! <br /> Please login/signup to add notes</p>}
        </div>
 
-      <button className='bg-teal-500 text-2xl text-white font-bold rounded-full p-4 fixed right-4 bottom-4' onClick={()=>setModalOpen(true)}> 
+    <button className='bg-teal-500 text-2xl text-white font-bold rounded-full p-4 fixed right-4 bottom-4' onClick={()=>setModalOpen(true)}> 
         +
         
       </button>
